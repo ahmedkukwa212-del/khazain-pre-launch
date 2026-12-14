@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAZAIN (khazain.in) — Asli Shuruat Abhi Baaki Hai</title>
+    <meta name="description" content="India mein shayad pehli baar ek aisi dukaan taiyar ho rahi hai jahan wahi aayega jo aap chahoge. Chocolates, Dry Fruits, Perfumes, Accessories aur aapki pasand.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel / Playfair Display for Luxury Headings & Plus Jakarta Sans for Modern UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp luxury icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090B',
+                        charcoal: '#121216',
+                        cardbg: '#18181F',
+                        gold: {
+                            100: '#FBF5E6',
+                            200: '#F3E2B3',
+                            300: '#E6C673',
+                            400: '#D4AF37',
+                            500: '#B8860B',
+                            600: '#8F6500',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FBF5E6 0%, #E6C673 35%, #D4AF37 70%, #9E7314 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gold Border Glow */
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.06);
+        }
+
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.16);
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(24, 24, 31, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Ambient Radial Glows */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, rgba(9, 9, 11, 0) 65%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400 selection:text-obsidian">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 flex items-center justify-center text-obsidian font-display font-bold text-lg sm:text-xl shadow-lg shadow-gold-400/20 group-hover:scale-105 transition-transform">
+                    K
+                </div>
+                <div>
+                    <span class="font-display font-bold tracking-[0.2em] text-lg sm:text-xl text-white block leading-none">KHAZAIN</span>
+                    <span class="text-[10px] tracking-[0.25em] text-gold-300/80 uppercase block mt-0.5">khazain.in</span>
+                </div>
+            </a>
+
+            <!-- Right Actions: Language Toggle & CTA -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Hinglish / English Toggle -->
+                <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full text-xs font-medium border border-gold-400/30 bg-white/5 text-gold-200 hover:bg-gold-400/15 transition flex items-center gap-1.5" title="Switch Language">
+                    <i class="fa-solid fa-language text-gold-400"></i>
+                    <span id="lang-label">Hinglish</span>
+                </button>
+
+                <a href="#wishlist-section" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian font-semibold text-xs sm:text-sm hover:brightness-110 transition shadow-md shadow-gold-400/20 whitespace-nowrap">
+                    <span data-i18n="navCta">Apni Pasand Bhejein</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 ambient-glow overflow-hidden">
+        <!-- Decorative Subtle Rings -->
+        <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] sm:w-[780px] h-[500px] sm:h-[780px] rounded-full border border-gold-400/10 pointer-events-none"></div>
+        <div class="absolute top-36 left-1/2 -translate-x-1/2 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full border border-gold-400/10 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <!-- Mystery Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-medium mb-6 sm:mb-8 animate-float">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                <span data-i18n="heroBadge">India's First Customer-Curated Mystery Store</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.18] text-white mb-6">
+                <span data-i18n="heroTitle1">Asli Shuruat Abhi Baaki Hai —</span><br class="hidden sm:inline">
+                <span class="text-gold-gradient" data-i18n="heroTitle2">Khazain Mein Wahi Aayega Jo Aap Chahoge.</span>
+            </h1>
+
+            <!-- Narrative Copy matching the Reel Script -->
+            <p class="max-w-2xl mx-auto text-zinc-300 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 font-light" data-i18n="heroSubtitle">
+                Abhi na koi product hai, na koi dikhawa — bas ek bada sawaal aur ek suspense jiska jawab aapke haath mein hai. Chocolates, Dry Fruits, Perfumes aur Accessories mein kya hona chahiye? Faisla aapka hai.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6">
+                <a href="#wishlist-section" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian font-bold text-sm sm:text-base hover:brightness-110 transition shadow-xl shadow-gold-400/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span data-i18n="heroBtnPrimary">Apni Pasand Likhkar Bhejein</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-bold text-sm sm:text-base hover:brightness-110 transition shadow-xl shadow-pink-500/20 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span data-i18n="heroBtnInsta">Instagram Pe Follow Karlo</span>
+                </a>
+            </div>
+
+            <!-- Highlighted Instagram Promise Banner in Hero -->
+            <div class="max-w-2xl mx-auto mb-10 sm:mb-14 px-4 py-3 rounded-2xl bg-gradient-to-r from-purple-500/10 via-gold-400/10 to-pink-500/10 border border-gold-400/30 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-pink-500/20 text-pink-400 shrink-0">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </span>
+                <p class="text-xs sm:text-sm font-medium text-gold-100" data-i18n="heroInstaPromise">
+                    "Instagram pe follow karlo aur jaanne ke liye, sab aapke samne tayyar hoga aapke saath."
+                </p>
+            </div>
+
+            <!-- Mystery Curation Progress Card -->
+            <div class="max-w-xl mx-auto glass-panel gold-border-glow rounded-2xl p-5 sm:p-6 text-left">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                    <span class="text-gold-300 font-semibold uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-lock-open text-gold-400"></i>
+                        <span data-i18n="progressLabel">Phase 1: Public Curation Live</span>
+                    </span>
+                    <span class="text-white font-bold" id="total-votes-badge">148+ Wishes Collected</span>
+                </div>
+                <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden mb-3">
+                    <div id="curation-bar" class="h-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-200 rounded-full transition-all duration-700" style="width: 38%;"></div>
+                </div>
+                <p class="text-xs text-zinc-400 flex items-center justify-between">
+                    <span data-i18n="progressSub">Target: 500 Founding Votes before Stock Reveal</span>
+                    <span class="text-gold-300 font-medium" id="progress-percent">38% Unlocked</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE 4 MYSTERY PILLARS (INTERACTIVE VOTING CARDS) -->
+    <section id="categories-section" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <span class="text-gold-400 text-xs font-bold tracking-[0.25em] uppercase block mb-2" data-i18n="catEyebrow">Aapka Sawaal, Hamara Khazana</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mb-3" data-i18n="catTitle">Khazain Ke Andar Kya Hona Chahiye?</h2>
+            <p class="text-zinc-400 text-sm sm:text-base" data-i18n="catSubtitle">
+                Har category mein apni pasandida cheez par tap karke vote karein. Sabse zyada votes wali cheezein pehle stock hongi!
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Pillar 1: Chocolates -->
+            <div class="glass-panel gold-border-glow rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-zinc-400 border border-white/10">01 / CHOCOLATES</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="c1Title">Kaunsi Chocolates Aayengi?</h3>
+                    <p class="text-zinc-400 text-sm mb-5" data-i18n="c1Desc">Imported bars, viral Dubai Kunafa, rich dark chocolates ya luxury gift hampers?</p>
+                </div>
+
+                <!-- Quick Vote Chips -->
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-gold-300/80 mb-2.5 font-semibold" data-i18n="tapToVote">Tap to upvote your choice:</p>
+                    <div class="flex flex-wrap gap-2" data-category="Chocolates">
+                        <button onclick="quickVote(this, 'Dubai Pistachio Kunafa Chocolate')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Dubai Kunafa Chocolate</span>
+                            <span class="count text-gold-400 font-bold">42</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Imported Dark & Hazelnut Bars')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Imported Dark & Hazelnut</span>
+                            <span class="count text-gold-400 font-bold">29</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Luxury Assorted Gift Hampers')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Luxury Gift Hampers</span>
+                            <span class="count text-gold-400 font-bold">24</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Dry Fruits -->
+            <div class="glass-panel gold-border-glow rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-orange-300 text-xl">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-zinc-400 border border-white/10">02 / DRY FRUITS</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="c2Title">Kaunse Dry Fruits Honge?</h3>
+                    <p class="text-zinc-400 text-sm mb-5" data-i18n="c2Desc">Kashmiri mamra badam, stuffed Medjool dates, Iranian pista ya peri-peri roasted nuts?</p>
+                </div>
+
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-gold-300/80 mb-2.5 font-semibold" data-i18n="tapToVote">Tap to upvote your choice:</p>
+                    <div class="flex flex-wrap gap-2" data-category="Dry Fruits">
+                        <button onclick="quickVote(this, 'Stuffed Medjool Dates (Almond/Pistachio)')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Stuffed Medjool Dates</span>
+                            <span class="count text-gold-400 font-bold">37</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Kashmiri Mamra Almonds & Saffron')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Kashmiri Mamra & Saffron</span>
+                            <span class="count text-gold-400 font-bold">31</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Flavored & Peri-Peri Roasted Nuts')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Flavored Roasted Nuts</span>
+                            <span class="count text-gold-400 font-bold">19</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 3: Perfumes -->
+            <div class="glass-panel gold-border-glow rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300 text-xl">
+                            <i class="fa-solid fa-spray-can-sparkles"></i>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-zinc-400 border border-white/10">03 / PERFUMES</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="c3Title">Kaunse Perfumes Ki Khushboo Hogi?</h3>
+                    <p class="text-zinc-400 text-sm mb-5" data-i18n="c3Desc">Royal Arabic Oud, non-alcoholic luxury attars, ya long-lasting designer inspired scents?</p>
+                </div>
+
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-gold-300/80 mb-2.5 font-semibold" data-i18n="tapToVote">Tap to upvote your choice:</p>
+                    <div class="flex flex-wrap gap-2" data-category="Perfumes">
+                        <button onclick="quickVote(this, 'Royal Arabic Oud & Woody Notes')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Royal Arabic Oud</span>
+                            <span class="count text-gold-400 font-bold">48</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Pure Luxury Non-Alcoholic Attars')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Luxury Attars</span>
+                            <span class="count text-gold-400 font-bold">34</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Fresh & Long-Lasting EDP Spray')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Long-Lasting Fresh EDP</span>
+                            <span class="count text-gold-400 font-bold">26</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 4: Accessories & Custom Requests -->
+            <div class="glass-panel gold-border-glow rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-zinc-400 border border-white/10">04 / ACCESSORIES & MORE</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="c4Title">Kaunsi Accessories Aur Khaas Cheezein?</h3>
+                    <p class="text-zinc-400 text-sm mb-5" data-i18n="c4Desc">Classic watches, leather wallets, sunglasses, men/women gift combos ya kuch bilkul naya?</p>
+                </div>
+
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-gold-300/80 mb-2.5 font-semibold" data-i18n="tapToVote">Tap to upvote your choice:</p>
+                    <div class="flex flex-wrap gap-2" data-category="Accessories">
+                        <button onclick="quickVote(this, 'Minimalist Watches & Bracelets')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Watches & Bracelets</span>
+                            <span class="count text-gold-400 font-bold">39</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Premium Wallets & Sunglasses')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Wallets & Sunglasses</span>
+                            <span class="count text-gold-400 font-bold">27</span>
+                        </button>
+                        <button onclick="quickVote(this, 'Curated Couples / Festive Gift Boxes')" class="vote-chip px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-gold-400/20 border border-white/10 hover:border-gold-400/50 text-zinc-200 transition flex items-center gap-2">
+                            <span>Curated Gift Boxes</span>
+                            <span class="count text-gold-400 font-bold">33</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WISHLIST SUBMISSION & VIP FOUNDING PASS SECTION -->
+    <section id="wishlist-section" class="py-16 sm:py-24 px-4 sm:px-6 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="glass-panel gold-border-glow rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+                <!-- Subtle Corner Accent -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold-400/10 blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Left Column: Form -->
+                    <div class="lg:col-span-7" id="form-wrapper">
+                        <span class="inline-block text-gold-400 text-xs font-bold tracking-[0.22em] uppercase mb-2" data-i18n="formEyebrow">Direct Apni Demand Bhejein</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3" data-i18n="formTitle">Apni Pasand Likhkar Khazain Ko Shape Dein</h2>
+                        <p class="text-zinc-400 text-sm mb-6" data-i18n="formSubtitle">
+                            Jo log launch se pehle apni pasand bhejenge, unhe milega <span class="text-gold-300 font-semibold">VIP Founding Member Pass</span> aur pehle order par special privilege!
+                        </p>
+
+                        <form id="khazain-form" onsubmit="handleWishlistSubmit(event)" class="space-y-4">
+                            <!-- Category Selector -->
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2" data-i18n="lblCategory">1. Category Chunein</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="category" value="Chocolates" class="peer sr-only" checked>
+                                        <div class="px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-zinc-300 text-center peer-checked:border-gold-400 peer-checked:bg-gold-400/15 peer-checked:text-gold-200 transition">
+                                            🍫 Chocolates
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="category" value="Dry Fruits" class="peer sr-only">
+                                        <div class="px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-zinc-300 text-center peer-checked:border-gold-400 peer-checked:bg-gold-400/15 peer-checked:text-gold-200 transition">
+                                            🌰 Dry Fruits
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="category" value="Perfumes" class="peer sr-only">
+                                        <div class="px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-zinc-300 text-center peer-checked:border-gold-400 peer-checked:bg-gold-400/15 peer-checked:text-gold-200 transition">
+                                            ✨ Perfumes
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="category" value="Accessories" class="peer sr-only">
+                                        <div class="px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-zinc-300 text-center peer-checked:border-gold-400 peer-checked:bg-gold-400/15 peer-checked:text-gold-200 transition">
+                                            ⌚ Accessories
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer col-span-2 sm:col-span-2">
+                                        <input type="checkbox" name="category" value="Khaas Request" class="peer sr-only">
+                                        <div class="px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-zinc-300 text-center peer-checked:border-gold-400 peer-checked:bg-gold-400/15 peer-checked:text-gold-200 transition">
+                                            🎁 Kuch Aur Khaas (Custom)
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Specific Product Wish -->
+                            <div>
+                                <label for="wish-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2" data-i18n="lblWish">2. Aap Khazain Mein Kya Dekhna Chahte Hain? *</label>
+                                <textarea id="wish-input" rows="3" required placeholder="Jaise: Dubai Kunafa chocolate, Kashmiri Oud attar, ya premium gift boxes..." class="w-full rounded-2xl bg-obsidian/90 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition"></textarea>
+                            </div>
+
+                            <!-- Name & City -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="user-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2" data-i18n="lblName">Aapka Naam *</label>
+                                    <input type="text" id="user-name" required placeholder="e.g. Aryan Khan" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition">
+                                </div>
+                                <div>
+                                    <label for="user-city" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2" data-i18n="lblCity">Shehar / City *</label>
+                                    <input type="text" id="user-city" required placeholder="e.g. Mumbai, Delhi, Lucknow..." class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition">
+                                </div>
+                            </div>
+
+                            <!-- Instagram Handle or WhatsApp -->
+                            <div>
+                                <label for="user-contact" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2" data-i18n="lblContact">Instagram Username ya WhatsApp (VIP Update Ke Liye)</label>
+                                <input type="text" id="user-contact" placeholder="@aapka_username ya +91 98XXXXXXXX" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition">
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian font-bold text-sm sm:text-base hover:brightness-110 transition shadow-lg shadow-gold-400/20 flex items-center justify-center gap-2 mt-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="submitBtn">Apni Pasand Lock Karein & VIP Pass Payein</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- VIP PASS RESULT CARD (Shown after submit, or previewed on right) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between h-full">
+                        <!-- Dynamic VIP Pass Card -->
+                        <div id="vip-pass-card" class="rounded-3xl p-6 bg-gradient-to-br from-zinc-900 via-obsidian to-zinc-950 border border-gold-400/40 shadow-2xl relative overflow-hidden mb-6">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-gold-400/10 rounded-full blur-2xl"></div>
+                            
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                                <div>
+                                    <span class="text-[10px] tracking-[0.25em] text-gold-400 uppercase font-bold block">VIP FOUNDING PASS</span>
+                                    <span class="font-display font-bold text-lg text-white tracking-widest">KHAZAIN.IN</span>
+                                </div>
+                                <div class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/30 text-gold-300 font-mono text-xs font-bold" id="pass-id">
+                                    #KHZ-0149
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 mb-5">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-zinc-500 block">CURATOR NAME</span>
+                                    <p class="text-base font-semibold text-white" id="pass-name">Future Founding Member</p>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-zinc-500 block">REQUESTED TREASURE</span>
+                                    <p class="text-xs text-gold-200 line-clamp-2" id="pass-wish">Submit your wish to unlock your personalized Khazain Founding Member Pass & Early Access.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-3 border-t border-white/10 text-[11px] text-zinc-400">
+                                <span><i class="fa-solid fa-crown text-gold-400 mr-1"></i> Early Access Unlocked</span>
+                                <span id="pass-city">INDIA</span>
+                            </div>
+                        </div>
+
+                        <!-- Post-Submission Share & Instagram Growth Box -->
+                        <div class="rounded-2xl bg-gradient-to-br from-purple-950/40 via-zinc-900/90 to-pink-950/30 border border-gold-400/35 p-5 shadow-lg">
+                            <div class="flex items-center gap-2 text-gold-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                                <i class="fa-brands fa-instagram text-pink-400 text-sm"></i>
+                                <span data-i18n="socialBadge">Live Journey On Instagram</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-serif font-bold text-white mb-2 leading-snug" data-i18n="socialTitle">
+                                Instagram pe follow karlo aur jaanne ke liye, sab aapke samne tayyar hoga aapke saath!
+                            </h4>
+                            <p class="text-xs text-zinc-300 mb-4 leading-relaxed" data-i18n="socialDesc">
+                                Dukaan ki taiyari se lekar aapki pasand ke products aane tak — har ek pal aur agla update sabse pehle Instagram par aapke saath share hoga.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-bold text-center hover:brightness-110 transition shadow-md shadow-pink-600/20 flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-instagram text-sm"></i>
+                                    <span data-i18n="followBtnText">Follow Khazain</span>
+                                </a>
+                                <button onclick="shareOnWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold text-center transition flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>Share with Friends</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEDICATED INSTAGRAM COMMUNITY FOLLOW SECTION -->
+    <section class="py-10 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="rounded-3xl p-7 sm:p-10 md:p-12 bg-gradient-to-r from-zinc-900 via-[#1a1325] to-zinc-900 border border-gold-400/35 relative overflow-hidden text-center">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 p-[2px] mx-auto mb-5 shadow-lg shadow-pink-500/20">
+                    <div class="w-full h-full bg-obsidian rounded-[14px] flex items-center justify-center text-2xl text-white">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                </div>
+
+                <span class="text-gold-400 text-xs font-bold tracking-[0.25em] uppercase block mb-2" data-i18n="instaBannerEyebrow">Aapke Saath Ban Raha Hai Khazain</span>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 leading-tight" data-i18n="instaBannerTitle">
+                    Instagram Pe Follow Karlo Aur Jaanne Ke Liye, Sab Aapke Samne Tayyar Hoga Aapke Saath
+                </h2>
+                <p class="text-zinc-300 text-sm sm:text-base mb-7 leading-relaxed" data-i18n="instaBannerDesc">
+                    Parde ke peeche kuch nahi chhupega. Kaunse products final ho rahe hain, packaging kaisi hogi aur kab khulega Khazain ka darwaza — sab kuch live dekhein hamare official Instagram page par.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-bold text-sm sm:text-base hover:brightness-110 transition shadow-xl shadow-pink-500/25 flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                        <span data-i18n="instaBannerBtn">Abhi Instagram Par Follow Karein</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE COMMUNITY WISHES FEED -->
+    <section class="py-12 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-gold-400 text-xs font-bold tracking-[0.22em] uppercase block mb-1.5" data-i18n="feedEyebrow">Live Public Pulse</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white" data-i18n="feedTitle">Log Khazain Mein Kya Maang Rahe Hain?</h2>
+            </div>
+            <span class="text-xs text-zinc-400 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+                Updated Live from Community
+            </span>
+        </div>
+
+        <div id="live-wishes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-charcoal/60 pt-12 pb-10 px-4 sm:px-6 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                    <span class="font-display font-bold tracking-[0.22em] text-xl text-white">KHAZAIN</span>
+                    <span class="text-xs text-gold-400 font-medium px-2 py-0.5 rounded bg-gold-400/10 border border-gold-400/20">khazain.in</span>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400 max-w-md" data-i18n="footerTagline">
+                    "Kyunki Khazain mein wahi aayega jo aap chahoge." — India's upcoming curated destination for Chocolates, Dry Fruits, Perfumes & Accessories.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-3">
+                <div class="flex items-center gap-3">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-gold-400/50 hover:text-gold-300 flex items-center justify-center text-zinc-300 transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <button onclick="shareOnWhatsApp()" aria-label="Share on WhatsApp" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-gold-400/50 hover:text-gold-300 flex items-center justify-center text-zinc-300 transition">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+                    <button onclick="copyWebsiteLink()" aria-label="Copy Link" class="px-4 h-10 rounded-full bg-white/5 border border-white/10 hover:border-gold-400/50 hover:text-gold-300 flex items-center gap-2 text-xs text-zinc-300 transition">
+                        <i class="fa-solid fa-link"></i>
+                        <span>khazain.in</span>
+                    </button>
+                </div>
+                <p class="text-[11px] text-zinc-500">&copy; 2026 Khazain (khazain.in). All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Bilingual Content Dictionary (Hinglish & English)
+        const translations = {
+            hinglish: {
+                navCta: "Apni Pasand Bhejein",
+                heroBadge: "India's First Customer-Curated Mystery Store",
+                heroTitle1: "Asli Shuruat Abhi Baaki Hai —",
+                heroTitle2: "Khazain Mein Wahi Aayega Jo Aap Chahoge.",
+                heroSubtitle: "Abhi na koi product hai, na koi dikhawa — bas ek bada sawaal aur ek suspense jiska jawab aapke haath mein hai. Chocolates, Dry Fruits, Perfumes aur Accessories mein kya hona chahiye? Faisla aapka hai.",
+                heroBtnPrimary: "Apni Pasand Likhkar Bhejein",
+                heroBtnSecondary: "Categories Explore Karein",
+                heroBtnInsta: "Instagram Pe Follow Karlo",
+                heroInstaPromise: "\"Instagram pe follow karlo aur jaanne ke liye, sab aapke samne tayyar hoga aapke saath.\"",
+                progressLabel: "Phase 1: Public Curation Live",
+                progressSub: "Target: 500 Founding Votes before Stock Reveal",
+                catEyebrow: "Aapka Sawaal, Hamara Khazana",
+                catTitle: "Khazain Ke Andar Kya Hona Chahiye?",
+                catSubtitle: "Har category mein apni pasandida cheez par tap karke vote karein. Sabse zyada votes wali cheezein pehle stock hongi!",
+                c1Title: "Kaunsi Chocolates Aayengi?",
+                c1Desc: "Imported bars, viral Dubai Kunafa, rich dark chocolates ya luxury gift hampers?",
+                c2Title: "Kaunse Dry Fruits Honge?",
+                c2Desc: "Kashmiri mamra badam, stuffed Medjool dates, Iranian pista ya peri-peri roasted nuts?",
+                c3Title: "Kaunse Perfumes Ki Khushboo Hogi?",
+                c3Desc: "Royal Arabic Oud, non-alcoholic luxury attars, ya long-lasting designer inspired scents?",
+                c4Title: "Kaunsi Accessories Aur Khaas Cheezein?",
+                c4Desc: "Classic watches, leather wallets, sunglasses, men/women gift combos ya kuch bilkul naya?",
+                tapToVote: "Tap to upvote your choice:",
+                formEyebrow: "Direct Apni Demand Bhejein",
+                formTitle: "Apni Pasand Likhkar Khazain Ko Shape Dein",
+                formSubtitle: "Jo log launch se pehle apni pasand bhejenge, unhe milega VIP Founding Member Pass aur pehle order par special privilege!",
+                lblCategory: "1. Category Chunein",
+                lblWish: "2. Aap Khazain Mein Kya Dekhna Chahte Hain? *",
+                lblName: "Aapka Naam *",
+                lblCity: "Shehar / City *",
+                lblContact: "Instagram Username ya WhatsApp (VIP Update Ke Liye)",
+                submitBtn: "Apni Pasand Lock Karein & VIP Pass Payein",
+                socialBadge: "Live Journey On Instagram",
+                socialTitle: "Instagram pe follow karlo aur jaanne ke liye, sab aapke samne tayyar hoga aapke saath!",
+                socialDesc: "Dukaan ki taiyari se lekar aapki pasand ke products aane tak — har ek pal aur agla update sabse pehle Instagram par aapke saath share hoga.",
+                followBtnText: "Follow Khazain",
+                instaBannerEyebrow: "Aapke Saath Ban Raha Hai Khazain",
+                instaBannerTitle: "Instagram Pe Follow Karlo Aur Jaanne Ke Liye, Sab Aapke Samne Tayyar Hoga Aapke Saath",
+                instaBannerDesc: "Parde ke peeche kuch nahi chhupega. Kaunse products final ho rahe hain, packaging kaisi hogi aur kab khulega Khazain ka darwaza — sab kuch live dekhein hamare official Instagram page par.",
+                instaBannerBtn: "Abhi Instagram Par Follow Karein",
+                feedEyebrow: "Live Public Pulse",
+                feedTitle: "Log Khazain Mein Kya Maang Rahe Hain?",
+                footerTagline: "\"Kyunki Khazain mein wahi aayega jo aap chahoge.\" — India's upcoming curated destination for Chocolates, Dry Fruits, Perfumes & Accessories."
+            },
+            english: {
+                navCta: "Submit Your Wish",
+                heroBadge: "India's First Customer-Curated Mystery Store",
+                heroTitle1: "The Real Beginning Is Yet To Come —",
+                heroTitle2: "Khazain Will Stock Only What You Desire.",
+                heroSubtitle: "No products on display yet, no false hype — just one big question and a suspense whose answer lies in your hands. Which chocolates, dry fruits, perfumes, and accessories should we bring? You decide.",
+                heroBtnPrimary: "Send Your Wish Now",
+                heroBtnSecondary: "Explore Categories",
+                heroBtnInsta: "Follow on Instagram",
+                heroInstaPromise: "\"Follow us on Instagram to witness it all — everything will be built right in front of you, together with you.\"",
+                progressLabel: "Phase 1: Public Curation Live",
+                progressSub: "Target: 500 Founding Votes before Stock Reveal",
+                catEyebrow: "Your Question, Our Treasure",
+                catTitle: "What Belongs Inside Khazain?",
+                catSubtitle: "Tap to upvote what you want to see in each category. The highest-voted treasures will be stocked first!",
+                c1Title: "Which Chocolates Should Arrive?",
+                c1Desc: "Imported bars, viral Dubai Kunafa, rich dark chocolates, or luxury gift hampers?",
+                c2Title: "Which Dry Fruits Should We Curate?",
+                c2Desc: "Kashmiri Mamra almonds, stuffed Medjool dates, Iranian pistachios, or spiced roasted nuts?",
+                c3Title: "Which Fragrance Notes Should Rule?",
+                c3Desc: "Royal Arabic Oud, non-alcoholic luxury attars, or long-lasting designer-inspired EDPs?",
+                c4Title: "Which Accessories & Special Finds?",
+                c4Desc: "Classic watches, leather wallets, sunglasses, curated gift combos, or something completely unique?",
+                tapToVote: "Tap to upvote your choice:",
+                formEyebrow: "Send Your Demand Directly",
+                formTitle: "Shape Khazain With Your Choices",
+                formSubtitle: "Everyone who submits their wishlist before launch unlocks a VIP Founding Member Pass and priority launch privileges!",
+                lblCategory: "1. Select Categories",
+                lblWish: "2. What Do You Want to See Inside Khazain? *",
+                lblName: "Your Name *",
+                lblCity: "Your City *",
+                lblContact: "Instagram Handle or WhatsApp (For VIP Updates)",
+                submitBtn: "Lock My Wish & Get VIP Pass",
+                socialBadge: "Live Journey On Instagram",
+                socialTitle: "Follow on Instagram to see more — everything will be prepared right before your eyes, with you!",
+                socialDesc: "From building the store to unveiling your requested products — every milestone will be shared first on Instagram with you.",
+                followBtnText: "Follow Khazain",
+                instaBannerEyebrow: "Built Together With You",
+                instaBannerTitle: "Follow on Instagram to Witness It All — Everything Will Be Prepared Right Before Your Eyes, With You",
+                instaBannerDesc: "Nothing stays behind closed doors. Watch which products make the cut, see the packaging take shape, and be there when Khazain opens its doors.",
+                instaBannerBtn: "Follow Khazain on Instagram",
+                feedEyebrow: "Live Public Pulse",
+                feedTitle: "What People Are Requesting for Khazain",
+                footerTagline: "\"Because Khazain will bring only what you wish for.\" — India's upcoming curated destination for Chocolates, Dry Fruits, Perfumes & Accessories."
+            }
+        };
+
+        let currentLang = 'hinglish';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('lang-label').textContent = currentLang === 'hinglish' ? 'Hinglish' : 'English';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            showToast(currentLang === 'hinglish' ? 'Language switched to Hinglish' : 'Language switched to English');
+        }
+
+        // 2. State Management (Votes & Community Wishes)
+        let totalVotes = parseInt(localStorage.getItem('khazain_total_votes')) || 189;
+        const votedChips = JSON.parse(localStorage.getItem('khazain_voted_chips') || '[]');
+
+        const initialWishes = [
+            { name: "Zoya Siddiqui", city: "Mumbai", category: "Chocolates", wish: "Original Dubai Pistachio Kunafa chocolate aur dark truffle gift boxes zaroor rakhna!", time: "12 mins ago" },
+            { name: "Rohan Verma", city: "Delhi", category: "Perfumes", wish: "Long-lasting Oud aur woody non-alcoholic attars jo poora din tikke.", time: "28 mins ago" },
+            { name: "Ayesha Khan", city: "Lucknow", category: "Dry Fruits", wish: "Almond & saffron stuffed Medjool dates aur Kashmiri mamra badam.", time: "1 hour ago" },
+            { name: "Kabir Mehta", city: "Ahmedabad", category: "Accessories", wish: "Minimalist watches aur men's wallet + perfume combo gift sets.", time: "2 hours ago" },
+            { name: "Sana Shaikh", city: "Pune", category: "Chocolates", wish: "Imported Lindt, Ferrero hampers aur sugar-free gourmet chocolates bhi!", time: "3 hours ago" },
+            { name: "Aditya Joshi", city: "Jaipur", category: "Khaas Request", wish: "Aisa luxury mystery gift box jisme chocolate, perfume aur dry fruits teenon hon.", time: "5 hours ago" }
+        ];
+
+        let savedWishes = JSON.parse(localStorage.getItem('khazain_wishes')) || initialWishes;
+
+        function updateProgressUI() {
+            const target = 500;
+            const pct = Math.min(100, Math.round((totalVotes / target) * 100));
+            document.getElementById('total-votes-badge').textContent = `${totalVotes}+ Wishes Collected`;
+            document.getElementById('curation-bar').style.width = `${pct}%`;
+            document.getElementById('progress-percent').textContent = `${pct}% Unlocked`;
+        }
+
+        function renderWishes() {
+            const grid = document.getElementById('live-wishes-grid');
+            grid.innerHTML = savedWishes.slice(0, 6).map(item => `
+                <div class="glass-panel border border-white/10 hover:border-gold-400/30 rounded-2xl p-5 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-400/15 text-gold-300 border border-gold-400/25">
+                                ${escapeHTML(item.category)}
+                            </span>
+                            <span class="text-[11px] text-zinc-500">${escapeHTML(item.time)}</span>
+                        </div>
+                        <p class="text-sm text-zinc-200 leading-relaxed mb-4">"${escapeHTML(item.wish)}"</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-3 border-t border-white/5">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian font-bold text-xs flex items-center justify-center">
+                            ${escapeHTML(item.name.charAt(0).toUpperCase())}
+                        </div>
+                        <div class="text-xs">
+                            <span class="font-semibold text-white">${escapeHTML(item.name)}</span>
+                            <span class="text-zinc-500"> • ${escapeHTML(item.city)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. Quick Vote Chips Interaction
+        function quickVote(btn, itemName) {
+            const countSpan = btn.querySelector('.count');
+            let currentCount = parseInt(countSpan.textContent);
+
+            if (votedChips.includes(itemName)) {
+                showToast(`Aap pehle hi "${itemName}" ko vote de chuke hain!`);
+                return;
+            }
+
+            currentCount += 1;
+            countSpan.textContent = currentCount;
+            btn.classList.add('border-gold-400', 'bg-gold-400/20', 'text-gold-200');
+            
+            votedChips.push(itemName);
+            localStorage.setItem('khazain_voted_chips', JSON.stringify(votedChips));
+
+            totalVotes += 1;
+            localStorage.setItem('khazain_total_votes', totalVotes);
+            updateProgressUI();
+
+            // Pre-fill wish textarea subtly if empty
+            const wishBox = document.getElementById('wish-input');
+            if (!wishBox.value.includes(itemName)) {
+                wishBox.value = wishBox.value ? `${wishBox.value}, ${itemName}` : itemName;
+            }
+
+            showToast(`Vote recorded for "${itemName}"! ✨`);
+        }
+
+        // 4. Form Submission & VIP Pass Generation
+        function handleWishlistSubmit(e) {
+            e.preventDefault();
+
+            const selectedCats = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+            const categoryLabel = selectedCats.length > 0 ? selectedCats.join(' & ') : 'Curated Choice';
+            const wish = document.getElementById('wish-input').value.trim();
+            const name = document.getElementById('user-name').value.trim();
+            const city = document.getElementById('user-city').value.trim();
+            const contact = document.getElementById('user-contact').value.trim();
+
+            if (!wish || !name || !city) {
+                showToast('Kripya apna naam, shehar aur pasand zaroor bharein.');
+                return;
+            }
+
+            // Update VIP Pass Card
+            const passNumber = `#KHZ-0${totalVotes + 1}`;
+            document.getElementById('pass-id').textContent = passNumber;
+            document.getElementById('pass-name').textContent = name;
+            document.getElementById('pass-wish').textContent = wish;
+            document.getElementById('pass-city').textContent = city.toUpperCase();
+
+            // Add to Live Wishes Feed
+            const newWishObj = {
+                name,
+                city,
+                category: selectedCats[0] || 'Khazain Wish',
+                wish,
+                time: 'Just now'
+            };
+            savedWishes.unshift(newWishObj);
+            localStorage.setItem('khazain_wishes', JSON.stringify(savedWishes));
+
+            totalVotes += 1;
+            localStorage.setItem('khazain_total_votes', totalVotes);
+
+            updateProgressUI();
+            renderWishes();
+
+            // Save user pass in localStorage
+            localStorage.setItem('khazain_user_pass', JSON.stringify({ passNumber, name, wish, city, contact }));
+
+            showToast(`Mubarak ho ${name}! Aapka VIP Founding Pass (${passNumber}) taiyar hai.`);
+            
+            // Scroll smoothly to VIP Pass on mobile
+            if (window.innerWidth < 1024) {
+                document.getElementById('vip-pass-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 5. WhatsApp Share & Clipboard Utilities
+        function shareOnWhatsApp() {
+            const text = encodeURIComponent(
+                "India mein pehli baar ek aisi mystery dukaan taiyar ho rahi hai jiska naam Khazain hai — jahan wahi aayega jo aap chahoge! Apni pasand ki Chocolates, Dry Fruits, Perfumes aur Accessories vote karo: https://khazain.in"
+            );
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyWebsiteLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'https://khazain.in';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Link copied: https://khazain.in');
+        }
+
+        // 6. Custom Toast Notification (No alert() used)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto glass-panel border border-gold-400/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <i class="fa-solid fa-circle-check text-gold-400"></i>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, match => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[match]));
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateProgressUI();
+            renderWishes();
+
+            // Restore previously generated pass if user returns
+            const existingPass = JSON.parse(localStorage.getItem('khazain_user_pass') || 'null');
+            if (existingPass) {
+                document.getElementById('pass-id').textContent = existingPass.passNumber;
+                document.getElementById('pass-name').textContent = existingPass.name;
+                document.getElementById('pass-wish').textContent = existingPass.wish;
+                document.getElementById('pass-city').textContent = existingPass.city.toUpperCase();
+            }
+        });
+    </script>
+</body>
+</html>
